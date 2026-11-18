@@ -16,30 +16,30 @@ namespace CoffeeOrderingApp.API.Controllers
         }
 
         [HttpGet]
-        public List<Coffee> Get()
+        public async Task<ActionResult<List<Coffee>>> Get()
 
         {
-            return _coffeeService.GetAllCoffees();
+            List<Coffee> coffees = await _coffeeService.GetAllCoffeesAsync();
+
+            return Ok(coffees);
         }
 
         [HttpGet("{id}")]
-        public ActionResult<Coffee> GetById(int id)
+        public async Task<ActionResult<Coffee>> GetById(int id)
         {
-
-            Coffee? coffee = _coffeeService.GetCoffeeById(id);
+            Coffee? coffee = await _coffeeService.GetCoffeeByIdAsync(id);
 
             if (coffee == null)
             {
                 return NotFound();
             }
-
             return Ok(coffee);
         }
 
         [HttpPost]
-        public ActionResult<Coffee> Create(Coffee coffee)
+        public async Task<ActionResult<Coffee>> Create(Coffee coffee)
         {
-            Coffee createdCoffee = _coffeeService.AddCoffee(coffee);
+            Coffee createdCoffee = await _coffeeService.AddCoffeeAsync(coffee);
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -49,9 +49,9 @@ namespace CoffeeOrderingApp.API.Controllers
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete (int id)
+        public async Task<IActionResult> Delete (int id)
         {
-            bool isDeleted = _coffeeService.DeleteCoffee(id);
+            bool isDeleted = await _coffeeService.DeleteCoffeeAsync(id);
 
             if (!isDeleted)
             {
@@ -62,9 +62,9 @@ namespace CoffeeOrderingApp.API.Controllers
         }
 
         [HttpPut("{id}")]
-        public IActionResult Update(int id, Coffee updatedCoffee)
+        public async Task<IActionResult> Update(int id, Coffee updatedCoffee)
         {
-            bool isUpdated = _coffeeService.UpdatedCoffee(id, updatedCoffee);
+            bool isUpdated = await _coffeeService.UpdatedCoffeeAsync(id, updatedCoffee);
 
             if (!isUpdated)
             {

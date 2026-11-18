@@ -4,7 +4,7 @@ GET https://localhost:7005/api/coffees
 
 ###
 
-GET https://localhost:7005/api/coffees/4
+GET https://localhost:7005/api/coffees/999
 
 ###
 
@@ -12,9 +12,8 @@ POST https://localhost:7005/api/coffees
 Content-Type: application/json
 
 {
-  "id": 4,
-  "name": "Americano",
-  "price": 30
+  "name": "Espresso",
+  "price": 25
 }
 
 ###
@@ -27,7 +26,6 @@ PUT https://localhost:7005/api/coffees/1
 Content-Type: application/json
 
 {
-  "id": 1,
   "name": "Vanilla Latte",
-  "price": 39
+  "price": 42
 }

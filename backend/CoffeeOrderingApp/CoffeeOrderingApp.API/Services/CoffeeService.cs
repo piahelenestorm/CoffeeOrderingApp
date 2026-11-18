@@ -1,50 +1,54 @@
 ﻿using CoffeeOrderingApp.API.Models;
+using CoffeeOrderingApp.API.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeOrderingApp.API.Services
 {
     public class CoffeeService
     {
+        private readonly CoffeeDbContext _context;
 
-        private readonly List<Coffee> _coffees = new()
+        public CoffeeService(CoffeeDbContext context)
         {
-            new Coffee { Id = 1, Name = "Latte", Price = 35 },
-            new Coffee { Id = 2, Name = "Espresso", Price = 25 },
-            new Coffee { Id = 3, Name = "Cappuccino", Price = 40 }
-        };
-
-        public List<Coffee> GetAllCoffees()
-        {
-            return _coffees;
+            _context = context;
         }
 
-        public Coffee? GetCoffeeById(int id)
+        public async Task<List<Coffee>> GetAllCoffeesAsync()
         {
-            return _coffees.FirstOrDefault(c => c.Id == id);
+            return await _context.Coffees.ToListAsync();
         }
 
-        public Coffee AddCoffee(Coffee coffee)
+        public async Task<Coffee?> GetCoffeeByIdAsync(int id)
         {
-            _coffees.Add(coffee);
+            return await _context.Coffees.FindAsync(id);
+        }
+
+        public async Task<Coffee> AddCoffeeAsync(Coffee coffee)
+        {
+            _context.Coffees.Add(coffee);
+            await _context.SaveChangesAsync();
             return coffee;
         }
 
-        public bool DeleteCoffee(int id)
+        public async Task<bool> DeleteCoffeeAsync(int id)
         {
-            Coffee? coffee = _coffees.FirstOrDefault(c => c.Id == id);
+            Coffee? coffee = await _context.Coffees.FindAsync(id);
 
             if (coffee == null)
             {
                 return false;
             }
 
-            _coffees.Remove(coffee);
+            _context.Coffees.Remove(coffee);
+
+            await _context.SaveChangesAsync();
 
             return true;
         }
 
-        public bool UpdatedCoffee(int id, Coffee updatedCoffee)
+        public async Task<bool> UpdatedCoffeeAsync(int id, Coffee updatedCoffee)
         {
-            Coffee? existingCoffee = _coffees.FirstOrDefault(c => c.Id == id);
+            Coffee? existingCoffee = await _context.Coffees.FindAsync(id);
 
             if(existingCoffee == null)
             {
@@ -53,6 +57,8 @@ namespace CoffeeOrderingApp.API.Services
 
             existingCoffee.Name = updatedCoffee.Name;
             existingCoffee.Price = updatedCoffee.Price;
+
+            await _context.SaveChangesAsync();
 
             return true;
         }
